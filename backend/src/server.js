@@ -48,9 +48,15 @@ app.use('/uploads', express.static(uploadsDir));
 // Health check
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 
+// ADD THIS
+app.get("/", (req, res) => {
+  res.send("Backend API is running");
+});
+
 // Error handlers
 app.use(notFound);
 app.use(errorHandler);
+
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
